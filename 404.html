@@ -53,6 +53,7 @@ footer{text-align:center;font-size:13px;color:var(--mut);padding:0 20px 24px} fo
       <form id="signup" novalidate>
         <label for="email" style="position:absolute;left:-9999px">Email address</label>
         <input id="email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button type="submit">Send me the guides</button>
       </form>
       <p id="status" role="status" aria-live="polite"></p>
@@ -64,9 +65,12 @@ footer{text-align:center;font-size:13px;color:var(--mut);padding:0 20px 24px} fo
 <footer>Follow <a href="https://www.instagram.com/stay.squirrelly/">@stay.squirrelly</a> for the first episode. Questions: <a href="mailto:contact@staysquirrelly.com">contact@staysquirrelly.com</a></footer>
 <script>
 const KIT_FORM_URL = "https://app.kit.com/forms/10357778/subscriptions";
+const LOADED = Date.now();
 const OK = "Almost there. Check your inbox and click the confirm button, and Rusty sends the guides.";
 document.getElementById("signup").addEventListener("submit", async e => {
   e.preventDefault();
+  const trap = e.target.querySelector("input[name=website]");
+  if ((trap && trap.value) || Date.now() - LOADED < 3000) { document.getElementById("status").textContent = OK; return; }
   const email = document.getElementById("email"), status = document.getElementById("status"), btn = e.target.querySelector("button");
   if (!email.checkValidity()) { status.textContent = "Enter a full email address, like you@example.com."; email.focus(); return; }
   btn.disabled = true; status.textContent = "Sending...";
